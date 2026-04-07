@@ -1,20 +1,48 @@
-lista = []
-nuevaTarea = {"Tarea":"Tarea 1" , "Descripcion": "Descripción de la tarea 1",
-           "Fecha limite": "2024-06-30", "Prioridad": "Baja"}
-print("Lista de tareas:")
+tareas = []
 
-for n in range(2):
-    Tarea = input("Ingrese el nombre de la tarea: ")
-    Descripcion = input("Ingrese la descripción de la tarea: ") 
-    Fecha_limite = input("Ingrese la fecha límite de la tarea (YYYY-MM-DD): ")
-    Prioridad = input("Ingrese la prioridad de la tarea (Baja, Media, Alta): ")
+def agregar_tarea():
+    descripcion = input("Descripción de la tarea: ")
+    fecha = input("Fecha límite (dd/mm/aaaa): ")
+    prioridad = input("Prioridad (alta, media, baja): ")
 
-    nuevaTarea["Tarea"] = Tarea
-    nuevaTarea["Descripcion"] = Descripcion
-    nuevaTarea["Fecha limite"] = Fecha_limite
-    nuevaTarea["Prioridad"] = Prioridad
-    lista.append(nuevaTarea.copy())
+    tarea = {
+        "descripcion": descripcion,
+        "fecha": fecha,
+        "prioridad": prioridad
+    }
 
-print("\nTareas actualizadas:")
-for tarea in lista:
-    print(f"Tarea: {tarea['Tarea']}, Descripción: {tarea['Descripcion']}, Fecha límite: {tarea['Fecha limite']}, Prioridad: {tarea['Prioridad']}")
+    tareas.append(tarea)
+    print("Tarea agregada correctamente\n")
+
+
+def mostrar_tareas():
+    if len(tareas) == 0:
+        print("No hay tareas cargadas\n")
+    else:
+        print("\n📋 Lista de tareas:")
+        for i, tarea in enumerate(tareas, start=1):
+            print(f"{i}. {tarea['descripcion']} | Fecha: {tarea['fecha']} | Prioridad: {tarea['prioridad']}")
+        print()
+
+
+def menu():
+    while True:
+        print("---- MENÚ ----")
+        print("1. Agregar tarea")
+        print("2. Mostrar tareas")
+        print("3. Salir")
+
+        opcion = input("Elegí una opción: ")
+
+        if opcion == "1":
+            agregar_tarea()
+        elif opcion == "2":
+            mostrar_tareas()
+        elif opcion == "3":
+            print("Saliendo del programa...")
+            break
+        else:
+            print("Opción inválida\n")
+
+
+menu()
