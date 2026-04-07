@@ -19,7 +19,7 @@ def mostrar_tareas():
     if len(tareas) == 0:
         print("No hay tareas cargadas\n")
     else:
-        print("\n📋 Lista de tareas:")
+        print("\nLista de tareas:")
         for i, tarea in enumerate(tareas, start=1):
             print(f"{i}. {tarea['descripcion']} | Fecha: {tarea['fecha']} | Prioridad: {tarea['prioridad']}")
         print()
